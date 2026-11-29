@@ -61,7 +61,7 @@
             <a class="button button-primary" href="#hjalpomraden">Hitta rätt hjälp</a>
             <a class="button button-secondary" href="#vanliga-fragor">Vanliga frågor</a>
           </div>
-          <p class="platform-note">För iPhone och iPad, med funktioner för Apple Watch, widgets och Share Extension.</p>
+          <p class="platform-note">För iPhone och iPad, med funktioner för Apple Watch, widgets, Live Activity och Share Extension.</p>
         </div>
 
         <aside class="quick-help" aria-labelledby="quick-help-title">
@@ -73,8 +73,8 @@
             </div>
           </div>
           <ol class="checklist">
-            <li>Öppna Hjälp &amp; support i appens inställningar.</li>
-            <li>Kontrollera internet och iCloud om felet gäller synk eller URL-import.</li>
+            <li>Öppna Hjälp &amp; Support i appens inställningar.</li>
+            <li>Kontrollera internet och iCloud om felet gäller synk, delning eller URL-import.</li>
             <li>Skapa en säkerhetskopia innan du återställer eller raderar data.</li>
           </ol>
           <a class="text-link" href="#kontakt">Om problemet kvarstår <span aria-hidden="true">→</span></a>
@@ -105,7 +105,11 @@
             <span aria-hidden="true">→</span>
           </a>
           <a class="topic-link" href="#faq-cloudkit">
-            <span><strong>CloudKit-synk och delning</strong><small>iCloud, konflikter och delade recept</small></span>
+            <span><strong>CloudKit-synk</strong><small>iCloud-synk mellan egna enheter</small></span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a class="topic-link" href="#faq-delning">
+            <span><strong>Dela kokböcker och recept</strong><small>Privata kokbokslänkar, åtkomstbegäranden och QR</small></span>
             <span aria-hidden="true">→</span>
           </a>
           <a class="topic-link" href="#faq-backup">
@@ -142,10 +146,10 @@
             <summary>Importen fungerar inte eller saknar uppgifter</summary>
             <div class="faq-answer">
               <ol>
-                <li>Öppna <strong>Nytt recept</strong> och kontrollera att du har valt rätt metod: URL, ZIP-paket, bild, text eller QR-kod.</li>
-                <li>URL-import kräver internet. Kontrollera länken och prova igen.</li>
-                <li>Granska alltid resultatet och fyll i uppgifter som saknas före sparning.</li>
-                <li>Prova textimport eller manuell inmatning om webbplatsen inte kan tolkas.</li>
+                <li>Öppna fliken <strong>Import</strong> (<em>Nytt Recept</em>) och välj metod: <strong>Från webbsida</strong>, <strong>Från bild</strong>, <strong>Klistra in text</strong>, <strong>Skanna QR-kod</strong>, <strong>Från ZIP-paket</strong> eller <strong>Manuellt</strong>. Du kan också dela länkar, text och bilder direkt till TasteTies via <strong>Share Extension</strong> i Safari, Filer eller Bilder.</li>
+                <li>URL-import kräver internet och att sidan är publik utan inloggning. Kontrollera länken och prova igen.</li>
+                <li>Flersidig bildimport och OCR tolkas direkt på enheten. Handskrift kan läsas fel eller ofullständigt — granska alltid titel, ingredienser, mängder, allergener och instruktioner innan du sparar.</li>
+                <li>Prova <strong>Klistra in text</strong> eller <strong>Manuellt</strong> om en webbplats inte kan tolkas automatiskt.</li>
               </ol>
             </div>
           </details>
@@ -154,21 +158,35 @@
             <summary>CloudKit synkar inte mellan mina enheter</summary>
             <div class="faq-answer">
               <ol>
-                <li>Kontrollera att båda enheterna använder rätt iCloud-konto och har internet.</li>
-                <li>Öppna <strong>Inställningar → Hantera CloudKit-synk</strong> och kontrollera att synk är aktiverad.</li>
+                <li>Kontrollera att båda enheterna är inloggade på samma iCloud-konto och har internetanslutning.</li>
+                <li>Öppna <strong>Inställningar → Hantera CloudKit-synk</strong> och slå på <strong>CloudKit-synk via iCloud</strong>. Tryck <strong>Synkronisera nu</strong> för att köra en manuell synk.</li>
                 <li>Vänta tills pågående synk är klar innan samma innehåll redigeras på en annan enhet.</li>
                 <li>Stäng och öppna den berörda vyn igen. Starta om appen om problemet fortsätter.</li>
               </ol>
-              <p>CloudKit-synk och iCloud Drive-säkerhetskopiering är två separata funktioner.</p>
+              <p>CloudKit-synk synkar recept, receptböcker och delade inköpslistor via användarens privata/delade CloudKit-databas och är skild från <strong>iCloud Drive-säkerhetskopiering</strong>.</p>
+            </div>
+          </details>
+
+          <details class="faq-item" id="faq-delning">
+            <summary>Hur delar jag en privat kokbok eller ett recept?</summary>
+            <div class="faq-answer">
+              <p><strong>Privat kokboksdelning med åtkomstbegäran (iOS 26 eller senare):</strong></p>
+              <ol>
+                <li>Ägaren öppnar bokväljaren på receptskärmen och trycker på delningsikonen vid receptboken för att skapa och skicka en privat kokbokslänk (<em>Privat kokbok i TasteTies</em>). För att starta delning av egna receptböcker eller inköpslistor krävs TasteTies Pro; att ta emot delningar ingår i gratisversionen.</li>
+                <li>Mottagaren öppnar länken — eller klistrar in den under <strong>Inställningar → Hantera CloudKit-synk → Öppna kokbokslänk</strong> — och skickar en åtkomstbegäran (<em>Väntar på godkännande</em>).</li>
+                <li>Ägaren får en avisering direkt på receptskärmen (<strong>Åtkomstbegäranden</strong>) och väljer <strong>Godkänn – får läsa</strong>, <strong>Godkänn – får redigera</strong> eller <strong>Neka</strong>. Deltagare kan också ändras eller tas bort via <strong>Hantera delning</strong>.</li>
+                <li>Mottagaren öppnar länken igen när begäran har godkänts för att ansluta till den delade kokboken. Med läsbehörighet kan recept läsas och lagas, men redigering är spärrad.</li>
+              </ol>
+              <p>Enskilda recept kan även delas som länk, QR-kod eller PDF/ZIP-paket, och inköpslistor kan delas via CloudKit.</p>
             </div>
           </details>
 
           <details class="faq-item" id="faq-backup">
             <summary>Hur säkerhetskopierar eller återställer jag mina recept?</summary>
             <div class="faq-answer">
-              <p>Öppna <strong>Inställningar → Säkerhetskopiering</strong>. Skapa en ny kopia före en större ändring eller ett enhetsbyte och kontrollera datumet i backuphanteringen.</p>
-              <p>En backupfil innehåller recept, receptböcker, inköpslistor, historik, veckoplan, sparade utkast, valda inställningar samt lokalt sparade bildfiler (receptfoton, bildgallerier och sparade OCR-källbilder). Fjärrbilder som bara finns som webblänkar kräver fortfarande sin ursprungliga server. Inställningar för molnsynk och befintliga backupfiler ingår inte. När iCloud Drive-säkerhetskopiering är på kopieras samma backupfil till appens dokumentområde i din privata iCloud Drive.</p>
-              <p>En återställning ersätter den lokala datan som ingår i kopian. Skapa därför en extra aktuell kopia innan du återställer, och starta om appen efteråt för att tillämpa alla inställningar. Lokal backup, iCloud Drive-backup, CloudKit-synk och ZIP-export hanteras separat.</p>
+              <p>Öppna <strong>Inställningar → Säkerhetskopiering</strong>. Skapa en ny kopia före en större ändring eller ett enhetsbyte och kontrollera datumet i listan över säkerhetskopior.</p>
+              <p>En backupfil innehåller recept, receptböcker, inköpslistor, historik, veckoplan, sparade utkast, valda inställningar samt lokalt sparade bildfiler (receptfoton, bildgallerier och sparade OCR-källbilder). Fjärrbilder som bara finns som webblänkar kräver fortfarande sin ursprungliga server. Inställningar för molnsynk och befintliga backupfiler ingår inte. När <strong>Säkerhetskopiera till iCloud</strong> är på sparas <code>backup-*.json</code> automatiskt under <strong>Filer → Bläddra → iCloud Drive → TasteTies</strong>.</p>
+              <p>På en ny eller ominstallerad enhet väljer du <strong>Inställningar → Säkerhetskopiering → Importera från fil</strong>, väljer backupfilen och trycker <strong>Återställ</strong>. Avsluta eventuellt pågående matlagning innan återställning och starta om appen efteråt för att tillämpa alla inställningar. Lokal backup, iCloud Drive-backup, CloudKit-synk och ZIP-export hanteras separat.</p>
             </div>
           </details>
 
@@ -188,16 +206,16 @@
             <summary>Varför behöver TasteTies kamera, bilder eller notiser?</summary>
             <div class="faq-answer">
               <p>Kameran används när du väljer att skanna en QR-kod eller fotografera ett recept. Bildbibliotek och filer används när du själv väljer material att importera eller bifoga. OCR behandlas på enheten.</p>
-              <p>Notiser används för exempelvis timers och synkstatus. Behörigheter kan ändras i iOS-inställningarna, men den berörda funktionen kan då sluta fungera.</p>
+              <p>Notiser används för matlagningstimers (inklusive Live Activity på låsskärmen), bakgrundssynk (tysta CloudKit-notiser) och avisering om nya åtkomstbegäranden för delade kokböcker. TasteTies använder inte mikrofoninspelning (röstinstruktioner i matlagningsläge använder lokal text-till-tal) och läser inte enhetens kontakter. Behörigheter kan ändras i iOS-inställningarna.</p>
             </div>
           </details>
 
           <details class="faq-item" id="faq-pro">
             <summary>Vad är TasteTies Pro och hur återställer jag ett köp?</summary>
             <div class="faq-answer">
-              <p>När TasteTies Pro erbjuds i App Store är det ett engångsköp, inte en prenumeration. Tillgänglighet och lokaliserat pris visas i App Store och i appens köpvy.</p>
-              <p>Gratisversionen omfattar en egen receptbok och en egen inköpslista med obegränsat innehåll, samt OCR, CloudKit-synk, backup, ZIP-export och mottagna delningar. Pro låser upp fler egna böcker och listor, möjligheten att initiera delning av egna samlingar samt formgivna PDF-kokböcker.</p>
-              <p>Har du redan köpt Pro använder du <strong>Återställ köp</strong> i appens Pro-inställningar. Köp och återställning hanteras av Apple.</p>
+              <p>TasteTies Pro (Lifetime) är ett engångsköp, inte en prenumeration (t.ex. 199 kr i svensk App Store; aktuellt lokaliserat pris visas alltid i App Store och i köpvyn). Familjedelning är inte aktiverad.</p>
+              <p>Gratisversionen omfattar en egen receptbok och en egen inköpslista med obegränsat innehåll, samt OCR, CloudKit-synk, lokal och iCloud Drive-backup, ZIP-export och mottagna delningar. Pro låser upp obegränsat antal egna receptböcker och inköpslistor, initiering av delning av egna samlingar samt formgivna PDF-kokböcker.</p>
+              <p>Har du redan köpt Pro använder du <strong>Inställningar → TasteTies Pro → Återställ köp</strong>. Köp och återställning hanteras av Apple.</p>
             </div>
           </details>
 
